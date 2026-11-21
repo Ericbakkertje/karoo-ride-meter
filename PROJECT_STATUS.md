@@ -27,7 +27,7 @@ _Last updated: 2026-11-09 — 1.3.0: power / power 3s / heart rate / cadence on 
   enabled sensors. SRAM → "AXS", Campagnolo → "Campa" (a tester's Campagnolo Record 13 showed "AXS" before), Shimano → "Di2",
   unknown → "Batt". Seen on the device (2026-11-09): `23065-34-5 'AXS System 2065'` and `37417-34-5 'Drivetrain 37417'`
   with manufacturer `SRAM` (→ AXS), `ki2::39000-1-5 'Di2 39000'` without manufacturer (name → Di2, disabled).
-  Campagnolo string still to be confirmed by the tester.
+  Campagnolo confirmed by the tester (2026-11-21): the battery shows "Campa".
 - Dial ticks: `tickSteps(range)` 5/1 below 60, 10/2, 10/5 from 90, 20/5 from 120, 50/10 from 300, 100/20 from 600.
 - Release APK `dist/KarooRideMeter-1.3.0.apk`, SHA-256 `e92b1fb3f92e7303d436284f399b529046670b8b4ed30299147fb8aabf37466a`,
   same release key. Tests: 33 (RideMeterTest 25, SettingsActivityTest 6, ZonesTest 2).
@@ -130,7 +130,7 @@ Because the extension id changed, a Ride Meter field placed on a page with the G
   mostly on the 15/13/17.
 
 
-## Release APK for testers (1.1.2)
+## Release APK (1.1.2)
 
 `dist/KarooRideMeter-1.1.2.apk` · 2,925,633 bytes · SHA-256 `ba5bae9be36d07d54f4969212e1dc8a8a0785152fdc2a7cfd6a012a22e2b2199`
 (release key, same certificate as 1.1.1). **Installed on the developer's Karoo 2026-11-07 15:49:16** over 1.1.1
@@ -141,7 +141,7 @@ higher than 1.1.1 — the user found the screen sat too low during the test ride
 ### 1.1.1 (first release)
 
 ```
-~/Downloads/karoo-ride-meter/dist/KarooRideMeter-1.1.1.apk   (+ dist/TESTERS.md, install notes in Dutch)
+~/Downloads/karoo-ride-meter/dist/KarooRideMeter-1.1.1.apk   (+ dist/INSTALL.md, install notes in Dutch; was TESTERS.md until 2026-11-21)
 ```
 Release build (`./gradlew assembleRelease`, not debuggable, no minify), 2,925,508 bytes ·
 SHA-256 `881bd270c744faa552d8cca89cadcdf3d3e239cfe3ca97dc7d5dc2add8aa9082`.
@@ -246,6 +246,8 @@ Since 1.4.0 the app has `io.hammerhead.karooext.MANIFEST_URL` meta-data pointing
 
 
 Every GitHub release gets three assets: the APK, `manifest.json` (update check on the Karoo, same format as Ki2: bump `latestVersion`, `latestVersionCode`, the APK name in `latestApkUrl` and `releaseNotes`) and `icon.png`. Copies are in `dist/` (git-ignored). Added to 1.3.0 on 2026-11-11.
+`developer` in manifest.json is "Eric Bakker" (shown on the Karoo; was "Ericbakkertje" until 2026-11-21).
+Extension Library: manifest URL added in the Hammerhead developer dashboard on 2026-11-21 (status Pending, approval by SRAM via hammerhead.integrations@sram.com plus SDK licence agreement). The user's Karoo then showed the Ride Meter in Extensions and updated to 1.5.0.
 
 ## Next steps
 
@@ -260,11 +262,11 @@ Every GitHub release gets three assets: the APK, `manifest.json` (update check o
    - Headwind 1.6.4 (id `karoo-headwind`, open source): `headwind` = wind direction relative to the riding direction in degrees (0-360, error codes when no heading), `windDirection` = absolute degrees, `windSpeed` in the user's Headwind wind unit, `headwindSpeed`.
    - The temporary "WINDPROBE" logging (test build 2026-11-12) is removed again; 1.4.0 has none.
    - Ride 2026-11-12 (last ~5 min in logcat): Headwind is consistent: `headwindSpeed = -windSpeed * cos(headwind)`, so `headwind` is the direction the wind blows TO relative to riding (0 = straight tailwind, 180 = straight headwind; positive headwindSpeed = headwind). myWindsock `yaw` jumped -73..+54 (looks like apparent/yaw angle incl. rider speed, not a 360 arrow); its `wind-speed` stayed 9.0 vs Headwind 4.7 (units unknown). Choice: build on Headwind. Proposed field "Ride Meter Wind" (arrow + wind speed, red headwind / green tailwind); user said "not yet" for previews. Still unknown: Headwind windSpeed unit.
-6. Campagnolo tester to confirm the battery now says "Campa".
+6. ~~Campagnolo tester to confirm the battery now says "Campa".~~ Confirmed 2026-11-21.
 7. Keep watching for the Karoo ride-app out-of-memory crash on long rides.
 8. Needle feels jumpy on the power dial (user, ride 2026-11-12): power streams ~1/s and the needle jumps straight to the new value (render loop max 2/s, only on change). Idea: ease the needle in ~4 frames/s (value text stays real). User: "leave it for now"; measure memory/battery first if picked up (OOM concern).
 
-## 1.5.0 (tester feedback, forum 2026-11-15; built 2026-11-20 as versionCode 10, not released yet)
+## 1.5.0 (tester feedback, forum 2026-11-15; versionCode 10, released 2026-11-20)
 
 Agreed with the user: 2, 3, 4 and 5 go into the next test build (previews first); 1 needs a closer look.
 

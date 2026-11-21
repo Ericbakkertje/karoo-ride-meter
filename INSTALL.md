@@ -1,4 +1,4 @@
-# Karoo Ride Meter — testversie 1.5.0
+# Karoo Ride Meter 1.5.0
 
 Een grafisch dataveld voor de Hammerhead Karoo 3 (werkt volgens een tester ook op de Karoo 2; niet op de Karoo 1): snelheid op een wijzerplaat met cijfers,
 versnelling en accu van de elektronische schakeling (SRAM AXS, of Shimano Di2 via Ki2),
@@ -59,7 +59,7 @@ Met dank aan een tester op het forum:
 
 ## Installeren
 
-**Zonder computer (via je telefoon, getest met iPhone):**
+**Karoo 3, zonder computer (via je telefoon, getest met iPhone):**
 1. Open de releasepagina op je telefoon.
 2. Houd je vinger op `KarooRideMeter-1.5.0.apk` en kies **Delen** → de **Hammerhead**-app.
 3. Zorg dat de Karoo aan staat en met je telefoon verbonden is; bevestig de installatie op de Karoo.
@@ -69,9 +69,15 @@ Stuur jezelf de directe link (bijvoorbeeld per e-mail):
 `https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.0.apk`,
 tik hem daar aan en kies **Delen** → **Hammerhead**.
 
-**Met een computer (adb):**
-1. Zet op de Karoo ontwikkelaarsopties en USB-debugging aan, en sluit hem aan.
-2. `adb install -r KarooRideMeter-1.5.0.apk`
+Installeren via de Hammerhead-app werkt alleen op de **Karoo 3**.
+
+**Karoo 2 (met een computer, adb):**
+1. Zet op de Karoo ontwikkelaarsopties en USB-debugging aan, sluit hem met USB aan en sta de verbinding toe.
+2. `adb devices` (controleer of de Karoo in de lijst staat)
+3. `adb install -r KarooRideMeter-1.5.0.apk`
+4. Herstart de Karoo.
+
+Meer vragen: zie de [FAQ](FAQ.md).
 
 Een update over 1.1.x, 1.2.0, 1.3.0 of 1.4.0 heen houdt je instellingen en velden.
 

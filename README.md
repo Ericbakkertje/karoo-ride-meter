@@ -6,7 +6,7 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
 - speed on a 270° dial face with numbers and a red pointer — or power, power 3s, heart rate or cadence: each is its
   own field (**Ride Meter Power**, **Ride Meter Power 3s**, **Ride Meter Heart Rate**, **Ride Meter Cadence**), with a
   scale that fits (power from your FTP, heart rate 60–200, cadence 0–140) and speed in the first round field,
-- two spots above the dial, chosen in Settings: by default the shifting battery on the left (SRAM AXS level from
+- two spots above the dial, chosen in Settings: by default the shifting battery on the left (SRAM AXS or Campagnolo level from
   the Karoo, or Shimano Di2 % from the [Ki2](https://github.com/valterc/ki2) extension) and the gear (front / rear
   teeth) on the right; or distance, distance to finish, temperature, grade (on a block in its colour), heart rate
   as % of max, altitude, elevation gain, or nothing (for mechanical shifting; with both set to nothing the dial
@@ -40,7 +40,7 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
 
 _Rendered by the app's own drawing code (versions 1.4.0 and 1.5.0) with example values. Overview: [docs/ride_meter_info_1.4.0.png](docs/ride_meter_info_1.4.0.png)._
 
-Split off from Karoo Graphic Meter. Status: see `PROJECT_STATUS.md`. Testers: see `TESTERS.md`.
+Split off from Karoo Graphic Meter. Status: see `PROJECT_STATUS.md`. Installing and what's new: see `INSTALL.md`. Questions: see the [FAQ](FAQ.md).
 
 ## Support
 
@@ -58,7 +58,7 @@ Requirements: JDK 17, Android SDK (platform 34), and a GitHub token with `read:p
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew testDebugUnitTest assembleDebug
 ```
 
-## Release build (for testers)
+## Release build
 
 Needs `keystore.properties` in the project root (git-ignored) pointing to the release key:
 
@@ -73,7 +73,7 @@ keyPassword=...
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew assembleRelease
 ```
 
-APK: `app/build/outputs/apk/release/app-release.apk`. Tester notes: `TESTERS.md`.
+APK: `app/build/outputs/apk/release/app-release.apk`. Install notes: `INSTALL.md`.
 
 ## Install on the Karoo
 
@@ -86,11 +86,15 @@ APK: `app/build/outputs/apk/release/app-release.apk`. Tester notes: `TESTERS.md`
 > `https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-<version>.apk`,
 > then tap it there and choose **Share → Hammerhead**.
 
-**With a computer:**
+**Karoo 2 (with a computer):** installing through the Hammerhead app only works on the Karoo 3. On the Karoo 2,
+turn on Developer options and USB debugging, connect it by USB, then:
 
 ```bash
+adb devices
 adb install -r KarooRideMeter-<version>.apk
 ```
+
+and restart the Karoo. More questions: see the [FAQ](FAQ.md).
 
 Then add the field from the page editor: **Ride Meter → Ride Meter** (or Ride Meter Power / Power 3s / Heart Rate / Cadence). For Shimano Di2 gear data, add the
 Di2 in the Karoo as a sensor (Sensors → + → Extensions → Ki2).
