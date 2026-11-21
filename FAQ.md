@@ -50,6 +50,17 @@ Every choice is saved straight away; tap **Done** to leave.
 
 ### How do I update?
 Install the new APK the same way, over the old version. Your settings and pages are kept.
+You don't need to remove the old version first.
+
+### How do I update on a Karoo 2?
+1. Download the new APK from the releases page to your computer.
+2. Connect the Karoo 2 by USB (Developer options and USB debugging stay on from the first install).
+3. Check that the computer sees it: `adb devices`
+4. Install over the old version: `adb install -r KarooRideMeter-<version>.apk`
+   (the `-r` keeps your settings and pages; use the file name of the new version).
+5. Restart the Karoo.
+
+If `adb devices` shows nothing or "unauthorized", unplug and reconnect the cable and allow the connection on the Karoo.
 
 ### Does it drain the battery?
 Not noticeably. It checks for new values twice a second and only redraws when something has changed.
@@ -125,6 +136,17 @@ Elke keuze wordt meteen opgeslagen; tik op **Done** om te sluiten.
 
 ### Hoe update ik?
 Installeer de nieuwe APK op dezelfde manier, over de oude versie heen. Je instellingen en pagina's blijven bewaard.
+Je hoeft de oude versie niet eerst te verwijderen.
+
+### Hoe update ik op een Karoo 2?
+1. Download de nieuwe APK van de releasepagina naar je computer.
+2. Sluit de Karoo 2 met USB aan (ontwikkelaarsopties en USB-debugging staan nog aan van de eerste installatie).
+3. Controleer of de computer hem ziet: `adb devices`
+4. Installeer over de oude versie heen: `adb install -r KarooRideMeter-<versie>.apk`
+   (de `-r` bewaart je instellingen en pagina's; gebruik de bestandsnaam van de nieuwe versie).
+5. Herstart de Karoo.
+
+Toont `adb devices` niets of "unauthorized", haal de kabel eruit, sluit hem opnieuw aan en sta de verbinding toe op de Karoo.
 
 ### Kost hij veel accu?
 Niet merkbaar. Hij kijkt twee keer per seconde of er nieuwe waarden zijn en tekent alleen opnieuw als er iets
