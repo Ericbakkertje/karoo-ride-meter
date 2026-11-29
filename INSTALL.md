@@ -1,11 +1,20 @@
-# Karoo Ride Meter 1.5.0
+# Karoo Ride Meter 1.5.1
 
 Een grafisch dataveld voor de Hammerhead Karoo 3 (werkt volgens een tester ook op de Karoo 2; niet op de Karoo 1): snelheid op een wijzerplaat met cijfers,
 versnelling en accu van de elektronische schakeling (SRAM AXS, of Shimano Di2 via Ki2),
 afstand of gemiddelde snelheid, en drie ronde velden naar keuze.
 
-Bestand: `KarooRideMeter-1.5.0.apk`
-SHA-256: `19dd4578e0f114f6a626ab8a9cf28c1a6d900c70f03c9798ee3377accbef0461`
+Bestand: `KarooRideMeter-1.5.1.apk`
+SHA-256: `81c45c06ba64da0de356d2adff630af78d617e12cbf006044b467d650148f3d0`
+
+## Nieuw in 1.5.1
+
+Met dank aan rijders op het forum en Facebook:
+
+- **Beter leesbaar in de zon:** bij snelheid en cadans kleurt de ring nu dik rood tot aan de wijzer, net als bij de kleine
+  wijzerplaten. De wijzer op de grote wijzerplaat is ook dikker.
+- **Meer keuze boven de wijzerplaat:** linksboven en rechtsboven kan nu ook **hartslag**, **vermogen**, **vermogen 3s**
+  of **cadans** staan, op een blokje in de kleur van je zone.
 
 ## Nieuw in 1.5.0
 
@@ -61,12 +70,12 @@ Met dank aan een tester op het forum:
 
 **Karoo 3, zonder computer (via je telefoon, getest met iPhone):**
 1. Open de releasepagina op je telefoon.
-2. Houd je vinger op `KarooRideMeter-1.5.0.apk` en kies **Delen** → de **Hammerhead**-app.
+2. Houd je vinger op `KarooRideMeter-1.5.1.apk` en kies **Delen** → de **Hammerhead**-app.
 3. Zorg dat de Karoo aan staat en met je telefoon verbonden is; bevestig de installatie op de Karoo.
 
 **Android-tip:** krijg je "transfer failed", dan deelde Android waarschijnlijk de releasepagina in plaats van de APK.
 Stuur jezelf de directe link (bijvoorbeeld per e-mail):
-`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.0.apk`,
+`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.1.apk`,
 tik hem daar aan en kies **Delen** → **Hammerhead**.
 
 Installeren via de Hammerhead-app werkt alleen op de **Karoo 3**.
@@ -74,12 +83,12 @@ Installeren via de Hammerhead-app werkt alleen op de **Karoo 3**.
 **Karoo 2 (met een computer, adb):**
 1. Zet op de Karoo ontwikkelaarsopties en USB-debugging aan, sluit hem met USB aan en sta de verbinding toe.
 2. `adb devices` (controleer of de Karoo in de lijst staat)
-3. `adb install -r KarooRideMeter-1.5.0.apk`
+3. `adb install -r KarooRideMeter-1.5.1.apk`
 4. Herstart de Karoo.
 
 Meer vragen: zie de [FAQ](FAQ.md).
 
-Een update over 1.1.x, 1.2.0, 1.3.0 of 1.4.0 heen houdt je instellingen en velden.
+Een update over een eerdere versie heen houdt je instellingen en velden.
 
 ## Gebruiken
 

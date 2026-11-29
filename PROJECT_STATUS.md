@@ -265,6 +265,13 @@ Extension Library: manifest URL added in the Hammerhead developer dashboard on 2
 6. ~~Campagnolo tester to confirm the battery now says "Campa".~~ Confirmed 2026-11-21.
 7. Keep watching for the Karoo ride-app out-of-memory crash on long rides.
 8. Needle feels jumpy on the power dial (user, ride 2026-11-12): power streams ~1/s and the needle jumps straight to the new value (render loop max 2/s, only on change). Idea: ease the needle in ~4 frames/s (value text stays real). User: "leave it for now"; measure memory/battery first if picked up (OOM concern).
+9. ~~Done in 1.5.1 (2026-11-29).~~ Plain heart rate, power, power 3s and cadence as choices for the two spots above the dial (user Daniel Smith, Facebook 2026-11-23: wants current HR and power or cadence on either side; today only "Heart rate, % of max" exists in `StatusValue`). Small change, candidate for 1.5.1; previews first.
+10. Leave room for a radar sidebar (user Michael Andrews, Facebook 2026-11-26: the Karoo's radar bar from a Magene radar, set on the right side in Australia, covers the top-right spot above the dial). Idea: Settings option "Leave room for radar: none / left / right" that insets the layout on that side. Workaround for now: set that top spot to Nothing. Check first how wide the Karoo radar bar is and whether karoo-ext tells an extension that radar is active.
+11. ~~Done in 1.5.1 (2026-11-29): red arc up to the needle on speed/cadence (and power without zones), needle wider (half 0.05 r, base 0.72 r).~~ Pointer hard to see in bright sunlight (forum, Marc Pontif 2026-11-29; Facebook, Pluxy: "red pointer may be bigger"). Ideas: on the speed and cadence dials fill the arc up to the needle in red (or a colour per style), like the small dials and the power/HR zone ring; and a thicker/longer pointer. Previews first, check in light and dark mode.
+
+## 1.5.1 (versionCode 11, built 2026-11-29)
+
+Items 9 and 11 of the next steps: HR, power, power 3s and cadence as top-spot choices (zone coloured); red arc up to the needle on the speed and cadence dials and a thicker needle. Previews approved 2026-11-29. APK SHA-256 `81c45c06…f3d0`, same signing key as 1.5.0.
 
 ## 1.5.0 (tester feedback, forum 2026-11-15; versionCode 10, released 2026-11-20)
 

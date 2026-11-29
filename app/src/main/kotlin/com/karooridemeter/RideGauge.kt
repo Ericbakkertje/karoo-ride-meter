@@ -130,6 +130,10 @@ enum class StatusValue(val settingsName: String) {
     TEMPERATURE("Temperature"),
     GRADE("Grade (%)"),
     HR_PCT_MAX("Heart rate, % of max"),
+    HEART_RATE("Heart rate (bpm)"),
+    POWER("Power (W)"),
+    POWER_3S("Power, 3-second average (W)"),
+    CADENCE("Cadence (rpm)"),
     ALTITUDE("Altitude"),
     CLIMB("Elevation gain"),
     DISTANCE("Distance"),
@@ -471,6 +475,14 @@ object RideGauge {
                 .copy(color = s.gradePct?.let { slopeColor(it, s.karooColors) })
             StatusValue.HR_PCT_MAX -> value(hrPctMax(s)?.toString(), "HR %MAX")
                 .copy(color = s.heartRate?.takeIf { hrPctMax(s) != null && s.hrZones.isNotEmpty() }?.let { hrColor(it, s.hrZones, s.karooColors) })
+            StatusValue.HEART_RATE -> value(s.heartRate?.toString(), "HR")
+                .copy(color = s.heartRate?.takeIf { s.hrZones.isNotEmpty() }?.let { hrColor(it, s.hrZones, s.karooColors) })
+            StatusValue.POWER -> value(s.power?.toString(), "POWER")
+                .copy(color = s.power?.takeIf { s.powerZones.isNotEmpty() }?.let { powerColor(it, s.powerZones) })
+            StatusValue.POWER_3S -> value(s.power3s?.toString(), "POWER 3s")
+                .copy(color = s.power3s?.takeIf { s.powerZones.isNotEmpty() }?.let { powerColor(it, s.powerZones) })
+            StatusValue.CADENCE -> value(s.cadenceRpm?.toString(), "CADENCE")
+                .copy(color = s.cadenceRpm?.let { cadenceColor(it, s.karooColors) })
             StatusValue.ALTITUDE -> value(s.altitudeM?.let { u.elev(it).roundToInt().toString() }, "ALT ${u.elevation}")
             StatusValue.CLIMB -> value(s.climbM?.let { u.elev(it).roundToInt().toString() }, "CLIMB ${u.elevation}")
             StatusValue.DISTANCE -> value(s.distanceKm?.let { oneDecimal(u.dist(it)) }, "DIST ${u.distance}")

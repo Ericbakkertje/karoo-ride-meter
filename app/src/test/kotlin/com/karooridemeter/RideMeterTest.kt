@@ -625,4 +625,43 @@ class RideMeterTest {
             File(outDir, "v150_$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
+
+    @Test
+    fun topSpotsShowHeartRatePowerAndCadence() {
+        val s = state().copy(heartRate = 150, power = 240, power3s = 236, cadenceRpm = 88,
+            powerZones = PowerZones.fromFtp(250), hrZones = HeartRateZones.fromMaxHr(186))
+        assertEquals(StatusItem.Value("150", "HR", true, RideGauge.hrColor(150, s.hrZones)), RideGauge.status(StatusValue.HEART_RATE, s))
+        assertEquals(StatusItem.Value("240", "POWER", true, RideGauge.powerColor(240, s.powerZones)), RideGauge.status(StatusValue.POWER, s))
+        assertEquals("236", (RideGauge.status(StatusValue.POWER_3S, s) as StatusItem.Value).text)
+        assertEquals(StatusItem.Value("88", "CADENCE", true, RideGauge.cadenceColor(88)), RideGauge.status(StatusValue.CADENCE, s))
+        // No zones in the profile: plain value, no coloured block.
+        assertNull((RideGauge.status(StatusValue.POWER, s.copy(powerZones = emptyList())) as StatusItem.Value).color)
+        assertEquals(StatusItem.Value("--", "HR", false), RideGauge.status(StatusValue.HEART_RATE, s.copy(heartRate = null)))
+    }
+
+    @Test
+    fun writesPreviews151() {
+        val dir = File(outDir, "1.5.1").apply { mkdirs() }
+        val base = state().copy(
+            heartRate = 150, avgHeartRate = 142, maxHr = 186, power = 240, power3s = 236, avgPower = 205,
+            ftp = 250, avgCadence = 86, cadenceRpm = 88, avgKmh = 26.4, gradePct = 4.2,
+            powerZones = PowerZones.fromFtp(250), hrZones = HeartRateZones.fromMaxHr(186),
+            slots = listOf(RideSlotValue.SLOPE, RideSlotValue.HEART_RATE, RideSlotValue.POWER_3S),
+        )
+        val tall = 478 to 721
+        val cases = listOf(
+            Triple("a_speed_red_arc", base, tall),
+            Triple("b_speed_red_arc_light", base.copy(light = true), tall),
+            Triple("c_cadence_red_arc", base.copy(dial = DialValue.CADENCE), tall),
+            Triple("d_power_thicker_needle", base.copy(dial = DialValue.POWER), tall),
+            Triple("e_top_hr_and_power", base.copy(statusLeft = StatusValue.HEART_RATE, statusRight = StatusValue.POWER,
+                slots = listOf(RideSlotValue.SLOPE, RideSlotValue.CADENCE, RideSlotValue.TEMPERATURE)), tall),
+            Triple("f_top_hr_and_cadence_mph", base.copy(statusLeft = StatusValue.HEART_RATE, statusRight = StatusValue.CADENCE,
+                units = Units(true, true, true), slots = listOf(RideSlotValue.HEART_RATE, RideSlotValue.SLOPE, RideSlotValue.TEMPERATURE)), tall),
+        )
+        for ((name, s, size) in cases) {
+            val bmp = RideRenderer.render(RideGauge.model(s), size.first, size.second, Bitmap.Config.ARGB_8888)
+            File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
 }

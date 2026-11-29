@@ -8,12 +8,13 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
   scale that fits (power from your FTP, heart rate 60–200, cadence 0–140) and speed in the first round field,
 - two spots above the dial, chosen in Settings: by default the shifting battery on the left (SRAM AXS or Campagnolo level from
   the Karoo, or Shimano Di2 % from the [Ki2](https://github.com/valterc/ki2) extension) and the gear (front / rear
-  teeth) on the right; or distance, distance to finish, temperature, grade (on a block in its colour), heart rate
-  as % of max, altitude, elevation gain, or nothing (for mechanical shifting; with both set to nothing the dial
+  teeth) on the right; or distance, distance to finish, temperature, grade (on a block in its colour), heart rate,
+  heart rate as % of max, power, power 3s, cadence (zone coloured), altitude, elevation gain, or nothing (for mechanical shifting; with both set to nothing the dial
   moves up); big values with the label beside them, under them, or hidden,
 - distance or average speed under the speed (your choice), in big numbers,
 - on the power and heart rate dials, the ring fills up to the needle in your zone colours (from your FTP, max heart
-  rate and zones in the Karoo settings under **Training metrics**),
+  rate and zones in the Karoo settings under **Training metrics**); on the speed and cadence dials it fills in red,
+  so the reading stays visible in bright sunlight,
 - three round fields you choose in "Ride Meter Settings" (slope, cadence, power, HR, HR % of max, …), coloured by
   your zones; shown as a number in a coloured circle or as small dials with a needle, in a row or in a triangle
   (bigger round fields, slightly smaller dial),
@@ -38,7 +39,11 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
 |---|---|---|
 | ![Grade and HR % of max above the dial](docs/ride_meter_top_labels_478x721.png) | ![Ride Meter Heart Rate, Karoo zone colours](docs/ride_meter_karoo_heart_rate_478x721.png) | ![Round fields in a triangle](docs/ride_meter_triangle_478x721.png) |
 
-_Rendered by the app's own drawing code (versions 1.4.0 and 1.5.0) with example values. Overview: [docs/ride_meter_info_1.4.0.png](docs/ride_meter_info_1.4.0.png)._
+| Red arc for bright sunlight | HR and power above the dial |
+|---|---|
+| ![Speed dial with a red arc up to the needle](docs/ride_meter_red_arc_478x721.png) | ![Heart rate and power above the dial](docs/ride_meter_top_hr_power_478x721.png) |
+
+_Rendered by the app's own drawing code (versions 1.4.0 to 1.5.1) with example values. Overview: [docs/ride_meter_info_1.4.0.png](docs/ride_meter_info_1.4.0.png)._
 
 Split off from Karoo Graphic Meter. Status: see `PROJECT_STATUS.md`. Installing and what's new: see `INSTALL.md`. Questions: see the [FAQ](FAQ.md).
 

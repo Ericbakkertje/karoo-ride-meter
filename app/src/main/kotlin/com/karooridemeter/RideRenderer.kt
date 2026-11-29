@@ -239,10 +239,18 @@ object RideRenderer {
         if (pos != null) drawNeedle(c, l, angleFor(pos), t)
     }
 
-    /** Power dials: a thick ring in the zone colours from the start up to the needle; the rest stays the thin ring. */
+    /** A thick ring up to the needle: zone colours on power and HR dials, needle red otherwise; the rest stays the thin ring. */
     private fun drawRingZones(c: Canvas, l: RideLayout, zones: List<RingZone>, pos: Float, t: RideTheme) {
         val r = l.radius
         val oval = RectF(l.cx - r, l.cy - r, l.cx + r, l.cy + r)
+        if (zones.isEmpty()) {
+            // Speed and cadence (and power without zones): a thick arc in the needle red up to the needle,
+            // so the reading stays visible in bright sunlight (forum feedback, 2026-11-29).
+            if (pos > 0f) c.drawArc(oval, START_DEG, SWEEP_DEG * pos, false, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = r * 0.05f; strokeCap = Paint.Cap.BUTT; color = t.needle
+            })
+            return
+        }
         for (z in zones) {
             val end = minOf(z.to, pos)
             if (end <= z.from) continue
@@ -256,8 +264,8 @@ object RideRenderer {
     private fun drawNeedle(c: Canvas, l: RideLayout, deg: Float, t: RideTheme) {
         val r = l.radius
         val (tx, ty) = pointAt(l, deg, r * 1.03f)
-        val (bx, by) = pointAt(l, deg, r * 0.80f)
-        val half = r * 0.035f
+        val (bx, by) = pointAt(l, deg, r * 0.72f)
+        val half = r * 0.05f
         val rad = Math.toRadians(deg.toDouble())
         val nx = -sin(rad).toFloat() * half
         val ny = cos(rad).toFloat() * half
