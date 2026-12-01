@@ -9,7 +9,7 @@ The Karoo 3, and the Karoo 2. Not on the Karoo 1.
 
 ### Where do I download it?
 On the GitHub releases page: https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest
-Download `KarooRideMeter-1.5.1.apk` (under **Assets**). It's free.
+Download `KarooRideMeter-1.5.2.apk` (under **Assets**). It's free.
 
 ### The link doesn't work / I can't click it
 Links in images or in some Facebook posts can't be clicked. Copy the address above into your browser,
@@ -18,12 +18,12 @@ or search for "karoo-ride-meter" on GitHub.
 ### How do I install it on a Karoo 3?
 With your phone and the Hammerhead app:
 1. Open the releases page on your phone.
-2. Long-press `KarooRideMeter-1.5.1.apk` and choose **Share → Hammerhead**.
+2. Long-press `KarooRideMeter-1.5.2.apk` and choose **Share → Hammerhead**.
 3. Keep the Karoo on, awake and connected; confirm the installation on the Karoo.
 
 **Android:** if you get "transfer failed", Android shared the page instead of the file. Send yourself the direct link
 (for example by email), tap it there and choose **Share → Hammerhead**:
-`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.1.apk`
+`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.2.apk`
 
 ### How do I install it on a Karoo 2?
 The Karoo 2 can't install apps through the Hammerhead app; that only works on the Karoo 3.
@@ -31,7 +31,7 @@ On the Karoo 2 you install it with a computer and **adb** (Android Debug Bridge,
 1. On the Karoo 2, turn on **Developer options** and **USB debugging**.
 2. Connect the Karoo to your computer with a USB cable and allow the connection on the Karoo.
 3. Check that the computer sees it: `adb devices`
-4. Install: `adb install -r KarooRideMeter-1.5.1.apk`
+4. Install: `adb install -r KarooRideMeter-1.5.2.apk`
 5. Restart the Karoo.
 
 Search for "sideload apps Karoo 2" for step-by-step guides with pictures.
@@ -54,7 +54,7 @@ You don't need to remove the old version first.
 
 ### How do I update on a Karoo 2?
 1. Download the new APK from the releases page to your computer.
-2. Connect the Karoo 2 by USB (Developer options and USB debugging stay on from the first install).
+2. Connect the Karoo 2 by USB (check that Developer options and USB debugging are still on).
 3. Check that the computer sees it: `adb devices`
 4. Install over the old version: `adb install -r KarooRideMeter-<version>.apk`
    (the `-r` keeps your settings and pages; use the file name of the new version).
@@ -63,7 +63,7 @@ You don't need to remove the old version first.
 If `adb devices` shows nothing or "unauthorized", unplug and reconnect the cable and allow the connection on the Karoo.
 
 ### Does it drain the battery?
-Not noticeably. It checks for new values twice a second and only redraws when something has changed.
+We have not measured it. It checks for new values twice a second and only redraws when something has changed.
 It doesn't use GPS or sensors of its own; it uses the data the Karoo already has.
 
 ### Does it need any permissions?
@@ -94,7 +94,7 @@ Op de Karoo 3 en de Karoo 2. Niet op de Karoo 1.
 
 ### Waar download ik hem?
 Op de releasepagina van GitHub: https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest
-Download `KarooRideMeter-1.5.1.apk` (onder **Assets**). Hij is gratis.
+Download `KarooRideMeter-1.5.2.apk` (onder **Assets**). Hij is gratis.
 
 ### De link werkt niet / ik kan er niet op klikken
 Links in afbeeldingen of in sommige Facebookberichten zijn niet aanklikbaar. Kopieer het adres hierboven naar je
@@ -103,12 +103,12 @@ browser, of zoek op GitHub naar "karoo-ride-meter".
 ### Hoe installeer ik hem op een Karoo 3?
 Met je telefoon en de Hammerhead-app:
 1. Open de releasepagina op je telefoon.
-2. Houd je vinger op `KarooRideMeter-1.5.1.apk` en kies **Delen → Hammerhead**.
+2. Houd je vinger op `KarooRideMeter-1.5.2.apk` en kies **Delen → Hammerhead**.
 3. Houd de Karoo aan, wakker en verbonden; bevestig de installatie op de Karoo.
 
 **Android:** krijg je "transfer failed", dan deelde Android de pagina in plaats van het bestand. Stuur jezelf de
 directe link (bijvoorbeeld per e-mail), tik hem daar aan en kies **Delen → Hammerhead**:
-`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.1.apk`
+`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.2.apk`
 
 ### Hoe installeer ik hem op een Karoo 2?
 De Karoo 2 kan geen apps installeren via de Hammerhead-app; dat werkt alleen op de Karoo 3.
@@ -117,7 +117,7 @@ Platform Tools van Google):
 1. Zet op de Karoo 2 de **ontwikkelaarsopties** en **USB-debugging** aan.
 2. Sluit de Karoo met een USB-kabel aan op je computer en sta de verbinding toe op de Karoo.
 3. Controleer of de computer hem ziet: `adb devices`
-4. Installeer: `adb install -r KarooRideMeter-1.5.1.apk`
+4. Installeer: `adb install -r KarooRideMeter-1.5.2.apk`
 5. Herstart de Karoo.
 
 Zoek op "sideload apps Karoo 2" voor stap-voor-stap-uitleg met plaatjes.
@@ -140,7 +140,7 @@ Je hoeft de oude versie niet eerst te verwijderen.
 
 ### Hoe update ik op een Karoo 2?
 1. Download de nieuwe APK van de releasepagina naar je computer.
-2. Sluit de Karoo 2 met USB aan (ontwikkelaarsopties en USB-debugging staan nog aan van de eerste installatie).
+2. Sluit de Karoo 2 met USB aan (controleer of ontwikkelaarsopties en USB-debugging nog aan staan).
 3. Controleer of de computer hem ziet: `adb devices`
 4. Installeer over de oude versie heen: `adb install -r KarooRideMeter-<versie>.apk`
    (de `-r` bewaart je instellingen en pagina's; gebruik de bestandsnaam van de nieuwe versie).
@@ -149,7 +149,7 @@ Je hoeft de oude versie niet eerst te verwijderen.
 Toont `adb devices` niets of "unauthorized", haal de kabel eruit, sluit hem opnieuw aan en sta de verbinding toe op de Karoo.
 
 ### Kost hij veel accu?
-Niet merkbaar. Hij kijkt twee keer per seconde of er nieuwe waarden zijn en tekent alleen opnieuw als er iets
+Dat is niet gemeten. Hij kijkt twee keer per seconde of er nieuwe waarden zijn en tekent alleen opnieuw als er iets
 veranderd is. Hij gebruikt geen eigen GPS of sensoren, alleen de gegevens die de Karoo al heeft.
 
 ### Heeft hij rechten nodig?

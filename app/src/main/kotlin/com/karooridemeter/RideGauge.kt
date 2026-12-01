@@ -373,7 +373,7 @@ object RideGauge {
         }
         val (underText, underLabel) = if (s.dial == DialValue.SPEED) {
             when (s.underSpeed) {
-                UnderSpeed.DISTANCE -> "${s.distanceKm?.let { oneDecimal(u.dist(it)) } ?: "--"} ${u.distance}" to null
+                UnderSpeed.DISTANCE -> "${s.distanceKm?.let { distanceText(u.dist(it)) } ?: "--"} ${u.distance}" to null
                 UnderSpeed.AVG_SPEED -> (s.avgKmh?.let { String.format(Locale.US, "%.2f", u.dist(it)) } ?: "--") to "AVG"
             }
         } else {
@@ -485,8 +485,8 @@ object RideGauge {
                 .copy(color = s.cadenceRpm?.let { cadenceColor(it, s.karooColors) })
             StatusValue.ALTITUDE -> value(s.altitudeM?.let { u.elev(it).roundToInt().toString() }, "ALT ${u.elevation}")
             StatusValue.CLIMB -> value(s.climbM?.let { u.elev(it).roundToInt().toString() }, "CLIMB ${u.elevation}")
-            StatusValue.DISTANCE -> value(s.distanceKm?.let { oneDecimal(u.dist(it)) }, "DIST ${u.distance}")
-            StatusValue.TO_FINISH -> value(s.toFinishKm?.let { oneDecimal(u.dist(it)) }, "TO FINISH ${u.distance}")
+            StatusValue.DISTANCE -> value(s.distanceKm?.let { distanceText(u.dist(it)) }, "DIST ${u.distance}")
+            StatusValue.TO_FINISH -> value(s.toFinishKm?.let { distanceText(u.dist(it)) }, "TO FINISH ${u.distance}")
             StatusValue.NONE -> null
         }
     }
@@ -516,7 +516,7 @@ object RideGauge {
             RideSlotValue.SPEED -> box(s.kmh?.let { oneDecimal(u.dist(it)) })
             RideSlotValue.AVG_SPEED -> box(s.avgKmh?.let { oneDecimal(u.dist(it)) })
             RideSlotValue.MAX_SPEED -> box(s.maxKmh?.let { oneDecimal(u.dist(it)) })
-            RideSlotValue.DISTANCE -> box(s.distanceKm?.let { oneDecimal(u.dist(it)) })
+            RideSlotValue.DISTANCE -> box(s.distanceKm?.let { distanceText(u.dist(it)) })
             RideSlotValue.RIDE_TIME -> box(s.rideTimeSec?.let { duration(it) })
             RideSlotValue.CLIMB -> box(s.climbM?.let { u.elev(it).roundToInt().toString() })
             RideSlotValue.GEAR -> box(if (s.frontTeeth != null && s.rearTeeth != null) "${s.frontTeeth}/${s.rearTeeth}" else null)
@@ -604,6 +604,9 @@ object RideGauge {
         val s = sec.coerceAtLeast(0)
         return String.format(Locale.US, "%d:%02d", s / 3600, (s % 3600) / 60)
     }
+
+    /** Two decimals below 100, one from 100 up (so it always fits); 99.995 and up already rounds to "100.0". */
+    internal fun distanceText(v: Double) = if (v < 99.995) String.format(Locale.US, "%.2f", v) else oneDecimal(v)
 
     private fun oneDecimal(v: Double) = String.format(Locale.US, "%.1f", v)
 }

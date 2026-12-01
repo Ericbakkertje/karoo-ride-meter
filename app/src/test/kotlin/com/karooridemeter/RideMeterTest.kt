@@ -38,7 +38,7 @@ class RideMeterTest {
         val m = RideGauge.model(state())
         assertEquals("28.4", m.speedText)
         assertEquals("40 / 15", m.gearText)
-        assertEquals("61.2 km", m.underSpeedText)
+        assertEquals("61.20 km", m.underSpeedText)
         val avg = RideGauge.model(state().copy(underSpeed = UnderSpeed.AVG_SPEED, avgKmh = 26.08))
         assertEquals("26.08", avg.underSpeedText)
         assertEquals("AVG", avg.underSpeedLabel)
@@ -306,11 +306,11 @@ class RideMeterTest {
         assertEquals("17.6" to "mph", m.speedText to m.unit) // 28.4 km/h
         assertEquals(40, m.scaleMax) // 60 km/h scale -> 40 mph
         assertEquals(17.647f / 40f, m.position!!, 0.001f)
-        assertEquals("38.0 mi", m.underSpeedText) // 61.2 km
+        assertEquals("38.03 mi", m.underSpeedText) // 61.2 km
         assertEquals(StatusItem.Value("68.0", "TEMP °F", true), m.statusLeft)
-        assertEquals(StatusItem.Value("10.0", "TO FINISH mi", true), m.statusRight)
+        assertEquals(StatusItem.Value("10.00", "TO FINISH mi", true), m.statusRight)
         assertEquals(
-            listOf(RideSlot("AVG mph", "19.9", RideGauge.NEUTRAL), RideSlot("CLIMB ft", "1640", RideGauge.NEUTRAL), RideSlot("DIST mi", "38.0", RideGauge.NEUTRAL)),
+            listOf(RideSlot("AVG mph", "19.9", RideGauge.NEUTRAL), RideSlot("CLIMB ft", "1640", RideGauge.NEUTRAL), RideSlot("DIST mi", "38.03", RideGauge.NEUTRAL)),
             m.slots,
         )
         assertEquals(listOf(20, 30, 40, 60), RideSettings.SCALE_OPTIONS_KMH.map { Units.mphScale(it) })
@@ -442,11 +442,11 @@ class RideMeterTest {
     fun distanceInTopSpot() {
         val m = RideGauge.model(state().copy(statusLeft = StatusValue.DISTANCE, statusRight = StatusValue.TO_FINISH, toFinishKm = 18.36,
             underSpeed = UnderSpeed.AVG_SPEED, avgKmh = 26.08))
-        assertEquals(StatusItem.Value("61.2", "DIST km", true), m.statusLeft)
-        assertEquals(StatusItem.Value("18.4", "TO FINISH km", true), m.statusRight)
+        assertEquals(StatusItem.Value("61.20", "DIST km", true), m.statusLeft)
+        assertEquals(StatusItem.Value("18.36", "TO FINISH km", true), m.statusRight)
         assertEquals("26.08" to "AVG", m.underSpeedText to m.underSpeedLabel)
         val mi = RideGauge.model(state().copy(statusLeft = StatusValue.DISTANCE, units = Units(true, true, true)))
-        assertEquals(StatusItem.Value("38.0", "DIST mi", true), mi.statusLeft)
+        assertEquals(StatusItem.Value("38.03", "DIST mi", true), mi.statusLeft)
         assertEquals(StatusItem.Value("--", "DIST km", false), RideGauge.status(StatusValue.DISTANCE, state(null)))
     }
 
@@ -662,6 +662,36 @@ class RideMeterTest {
         for ((name, s, size) in cases) {
             val bmp = RideRenderer.render(RideGauge.model(s), size.first, size.second, Bitmap.Config.ARGB_8888)
             File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    @Test
+    fun distanceHasTwoDecimalsBelow100() {
+        assertEquals("0.00", RideGauge.distanceText(0.0))
+        assertEquals("4.93", RideGauge.distanceText(4.93))
+        assertEquals("99.99", RideGauge.distanceText(99.99))
+        assertEquals("99.99", RideGauge.distanceText(99.9949))
+        for (v in listOf(Math.nextDown(99.995), 99.995, 99.9999, 100.0)) {
+            assertTrue(RideGauge.distanceText(v) in setOf("99.99", "100.0"))
+        }
+        assertEquals("100.0", RideGauge.distanceText(100.0))
+        assertEquals("123.4", RideGauge.distanceText(123.4))
+        assertEquals("1000.0", RideGauge.distanceText(1000.0))
+        // The limit is in the shown unit: 120 km is 74.56 mi.
+        val mi = RideGauge.model(state().copy(distanceKm = 120.0, units = Units(true, true, true)))
+        assertEquals("74.56 mi", mi.underSpeedText)
+    }
+
+    @Test
+    fun writesPreviews152() {
+        val dir = File(outDir, "1.5.2").apply { mkdirs() }
+        for (km in listOf(4.93, 99.99, 123.4)) for ((w, h) in sizes) {
+            val s = state().copy(
+                distanceKm = km, toFinishKm = km, statusLeft = StatusValue.DISTANCE, statusRight = StatusValue.TO_FINISH,
+                slots = listOf(RideSlotValue.DISTANCE, RideSlotValue.SLOPE, RideSlotValue.CADENCE),
+            )
+            val bmp = RideRenderer.render(RideGauge.model(s), w, h, Bitmap.Config.ARGB_8888)
+            File(dir, "${w}x${h}_$km.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
 }
