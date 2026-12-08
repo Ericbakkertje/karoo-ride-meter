@@ -145,6 +145,14 @@ enum class StatusValue(val settingsName: String) {
         val DEFAULT_LEFT = SHIFT_BATTERY
         val DEFAULT_RIGHT = GEAR
         fun fromName(name: String?, fallback: StatusValue) = entries.firstOrNull { it.name == name } ?: fallback
+
+        /** Values that come from electronic shifting; on a bike without it they stay "--". */
+        val SHIFTING = setOf(SHIFT_BATTERY, GEAR)
+
+        /** Choices for "if there is no shifting data": null keeps showing "--"; never a shifting value itself. */
+        val FALLBACK_OPTIONS: List<StatusValue?> = listOf(null) + entries.filter { it !in SHIFTING }
+
+        fun fallbackFromName(name: String?): StatusValue? = entries.firstOrNull { it.name == name && it !in SHIFTING }
     }
 }
 
@@ -285,6 +293,9 @@ data class RideState(
     /** What the spots above the dial show. */
     val statusLeft: StatusValue = StatusValue.DEFAULT_LEFT,
     val statusRight: StatusValue = StatusValue.DEFAULT_RIGHT,
+    /** Shown instead when a spot is set to gear or shifting battery and there is no such data (no electronic shifting). */
+    val statusLeftFallback: StatusValue? = null,
+    val statusRightFallback: StatusValue? = null,
     /** Karoo in light mode (light card, always the bright colours). */
     val light: Boolean = false,
     /** Bright ring colours in dark mode (chosen in Settings). */
@@ -403,8 +414,8 @@ object RideGauge {
             underSpeedLabel = underLabel,
             slots = slotValues.map { slot(it, s) },
             shiftBattery = s.shiftBattery,
-            statusLeft = status(s.statusLeft, s),
-            statusRight = status(s.statusRight, s),
+            statusLeft = status(spotValue(s.statusLeft, s.statusLeftFallback, s), s),
+            statusRight = status(spotValue(s.statusRight, s.statusRightFallback, s), s),
             theme = RideTheme(light = s.light, brightColors = s.brightColors, classic = s.classicColors, karoo = s.karooColors),
             ringZones = when (s.dial) {
                 DialValue.POWER, DialValue.POWER_3S -> ringZones(s.powerZones, scaleMin, scaleMax)
@@ -461,6 +472,17 @@ object RideGauge {
         DialValue.HEART_RATE -> HR_SCALE_MIN to maxOf(200, s.maxHr?.takeIf { it > 0 }?.let { (it + 19) / 20 * 20 } ?: 0).coerceAtMost(240)
         DialValue.CADENCE -> 0 to CADENCE_SCALE_MAX
     }
+
+    /** True when the Karoo has no data for a shifting spot (no electronic shifting on this bike, or still asleep). */
+    fun noShiftingData(v: StatusValue, s: RideState): Boolean = when (v) {
+        StatusValue.GEAR -> s.frontTeeth == null && s.rearTeeth == null
+        StatusValue.SHIFT_BATTERY -> s.shiftBattery == null
+        else -> false
+    }
+
+    /** What a spot shows: its choice, or the fallback when it is a shifting value without data. */
+    fun spotValue(v: StatusValue, fallback: StatusValue?, s: RideState): StatusValue =
+        if (fallback != null && noShiftingData(v, s)) fallback else v
 
     fun status(v: StatusValue, s: RideState): StatusItem? {
         val u = s.units

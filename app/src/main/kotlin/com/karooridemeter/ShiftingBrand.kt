@@ -7,6 +7,8 @@ package com.karooridemeter
  */
 object ShiftingBrand {
     const val SRAM = "AXS"
+    /** SRAM without "AXS" in the sensor name: the older eTap (seen as 'Drivetrain SL4', maker SRAM). */
+    const val SRAM_ETAP = "eTap"
     const val CAMPAGNOLO = "Campa"
     const val SHIMANO = "Di2"
     /** Brand not known: a neutral name instead of guessing AXS. */
@@ -22,7 +24,9 @@ object ShiftingBrand {
     ) {
         val isShifting: Boolean get() = dataTypes.any { "SHIFTING" in it.uppercase() }
         /** Brand from the manufacturer, else from the sensor name ("SRAM RD", "Campagnolo ..."). */
-        val brand: String? get() = brandOf(manufacturer) ?: brandOf(name)
+        val brand: String? get() = (brandOf(manufacturer) ?: brandOf(name))?.let {
+            if (it == SRAM && name?.lowercase()?.contains("axs") != true) SRAM_ETAP else it
+        }
     }
 
     fun brandOf(text: String?): String? {

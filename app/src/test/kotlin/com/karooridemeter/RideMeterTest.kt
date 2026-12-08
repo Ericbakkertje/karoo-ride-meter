@@ -324,7 +324,7 @@ class RideMeterTest {
     fun shiftingBatteryShowsTheBrandOfItsSensor() {
         fun sensor(id: String, name: String?, maker: String?, enabled: Boolean = true, types: List<String> = listOf("TYPE_SHIFTING_BATTERY_ID")) =
             ShiftingBrand.Sensor(id, name, maker, enabled, types)
-        val axs = sensor("ble-1", "RD", "SRAM")
+        val axs = sensor("ble-1", "AXS System 2065", "SRAM")
         val campa = sensor("ble-2", "Rear derailleur", "Campagnolo S.r.l.")
         val hrm = sensor("ant-3", "HRM", "Garmin", types = listOf("TYPE_HEART_RATE_ID"))
         // The sensor the value came from wins.
@@ -339,6 +339,9 @@ class RideMeterTest {
         assertEquals("Batt", ShiftingBrand.label(null, emptyList()))
         // Brand from the name when the manufacturer is missing.
         assertEquals("AXS", ShiftingBrand.label(null, listOf(sensor("y", "SRAM AXS RD", null))))
+        // SRAM without "AXS" in the name is the older eTap.
+        assertEquals("eTap", ShiftingBrand.label("ant-4", listOf(sensor("ant-4", "Drivetrain SL4", "SRAM"), axs)))
+        assertEquals("AXS", ShiftingBrand.label("ble-1", listOf(sensor("ant-4", "Drivetrain SL4", "SRAM"), axs)))
         // The tracker shows the level with that name.
         assertEquals(ShiftBattery("Campa", DrivetrainBattery.GOOD), ShiftBatteryTracker { 0L }.update(axsRaw = 1.0, di2Pct = null, system = "Campa"))
         assertEquals("Campa GOOD", ShiftBattery("Campa", DrivetrainBattery.GOOD).let { "${it.system} ${it.text}" })
@@ -680,6 +683,47 @@ class RideMeterTest {
         // The limit is in the shown unit: 120 km is 74.56 mi.
         val mi = RideGauge.model(state().copy(distanceKm = 120.0, units = Units(true, true, true)))
         assertEquals("74.56 mi", mi.underSpeedText)
+    }
+
+    @Test
+    fun shiftingSpotFallsBackWithoutShiftingData() {
+        val noShift = state().copy(
+            frontTeeth = null, rearTeeth = null, shiftBattery = null, altitudeM = 120.0, temperatureC = 8.0,
+            statusLeft = StatusValue.SHIFT_BATTERY, statusRight = StatusValue.GEAR,
+        )
+        // No fallback chosen: as before, gear shows "--".
+        assertEquals("-- / --", (RideGauge.model(noShift).statusRight as StatusItem.Value).text)
+        // Fallback chosen: shown while there is no shifting data.
+        val fb = noShift.copy(statusLeftFallback = StatusValue.TEMPERATURE, statusRightFallback = StatusValue.ALTITUDE)
+        assertEquals("ALT m", (RideGauge.model(fb).statusRight as StatusItem.Value).label)
+        assertEquals("TEMP °C", (RideGauge.model(fb).statusLeft as StatusItem.Value).label)
+        // "Nothing" as fallback hides the spot.
+        assertEquals(null, RideGauge.model(noShift.copy(statusRightFallback = StatusValue.NONE)).statusRight)
+        // With shifting data the chosen value stays.
+        val axs = fb.copy(frontTeeth = 48, rearTeeth = 17, shiftBattery = ShiftBattery("AXS", DrivetrainBattery.GOOD))
+        assertEquals("48 / 17", (RideGauge.model(axs).statusRight as StatusItem.Value).text)
+        assertTrue(RideGauge.model(axs).statusLeft is StatusItem.Battery)
+        // A non-shifting choice ignores the fallback; shifting values are never a fallback.
+        assertEquals("DIST km", (RideGauge.model(fb.copy(statusRight = StatusValue.DISTANCE, distanceKm = 5.0)).statusRight as StatusItem.Value).label)
+        assertEquals(null, StatusValue.fallbackFromName("GEAR"))
+        assertEquals(StatusValue.ALTITUDE, StatusValue.fallbackFromName("ALTITUDE"))
+        assertEquals(null, StatusValue.FALLBACK_OPTIONS.first())
+    }
+
+    @Test
+    fun writesPreviews153() {
+        val dir = File(outDir, "1.5.3").apply { mkdirs() }
+        val noShift = state().copy(frontTeeth = null, rearTeeth = null, shiftBattery = null, altitudeM = 120.0, temperatureC = 8.0)
+        val cases = mapOf(
+            "before" to noShift,
+            "fallback_temp_alt" to noShift.copy(statusLeftFallback = StatusValue.TEMPERATURE, statusRightFallback = StatusValue.ALTITUDE),
+            "fallback_nothing" to noShift.copy(statusLeftFallback = StatusValue.NONE, statusRightFallback = StatusValue.NONE),
+            "axs_bike" to state().copy(statusLeftFallback = StatusValue.TEMPERATURE, statusRightFallback = StatusValue.ALTITUDE),
+        )
+        for ((name, s) in cases) for ((w, h) in sizes) {
+            val bmp = RideRenderer.render(RideGauge.model(s), w, h, Bitmap.Config.ARGB_8888)
+            File(dir, "${w}x${h}_$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
     }
 
     @Test

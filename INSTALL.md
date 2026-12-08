@@ -1,11 +1,18 @@
-# Karoo Ride Meter 1.5.2
+# Karoo Ride Meter 1.5.3
 
 Een grafisch dataveld voor de Hammerhead Karoo 3 (werkt volgens een tester ook op de Karoo 2; niet op de Karoo 1): snelheid op een wijzerplaat met cijfers,
 versnelling en accu van de elektronische schakeling (SRAM AXS, of Shimano Di2 via Ki2),
 afstand of gemiddelde snelheid, en drie ronde velden naar keuze.
 
-Bestand: `KarooRideMeter-1.5.2.apk`
-SHA-256: `cd0136ed7908819b05c30708c4ff2ca67238943d23972b1eeef2dd1f1a16d771`
+Bestand: `KarooRideMeter-1.5.3.apk`
+SHA-256: `fa7d570ac2892b5ab7dda781887ea1977ec58917f76a5b2946d5f39e38220a91`
+
+## Nieuw in 1.5.3
+
+- **Fietsen met en zonder elektronische schakeling:** onder linksboven en rechtsboven kies je nu wat er moet staan
+  als de fiets geen versnelling of accu doorgeeft (bijvoorbeeld hoogte, temperatuur of niets). Zo werkt één
+  instelling op al je fietsen; op de fiets met AXS blijft de versnelling staan.
+- **Oudere SRAM eTap:** de accu heet nu **eTap** in plaats van AXS.
 
 ## Nieuw in 1.5.2
 
@@ -74,12 +81,12 @@ Met dank aan een tester op het forum:
 
 **Karoo 3, zonder computer (via je telefoon, getest met iPhone):**
 1. Open de releasepagina op je telefoon.
-2. Houd je vinger op `KarooRideMeter-1.5.2.apk` en kies **Delen** → de **Hammerhead**-app.
+2. Houd je vinger op `KarooRideMeter-1.5.3.apk` en kies **Delen** → de **Hammerhead**-app.
 3. Zorg dat de Karoo aan staat en met je telefoon verbonden is; bevestig de installatie op de Karoo.
 
 **Android-tip:** krijg je "transfer failed", dan deelde Android waarschijnlijk de releasepagina in plaats van de APK.
 Stuur jezelf de directe link (bijvoorbeeld per e-mail):
-`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.2.apk`,
+`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.3.apk`,
 tik hem daar aan en kies **Delen** → **Hammerhead**.
 
 Installeren via de Hammerhead-app werkt alleen op de **Karoo 3**.
@@ -87,7 +94,7 @@ Installeren via de Hammerhead-app werkt alleen op de **Karoo 3**.
 **Karoo 2 (met een computer, adb):**
 1. Zet op de Karoo ontwikkelaarsopties en USB-debugging aan, sluit hem met USB aan en sta de verbinding toe.
 2. `adb devices` (controleer of de Karoo in de lijst staat)
-3. `adb install -r KarooRideMeter-1.5.2.apk`
+3. `adb install -r KarooRideMeter-1.5.3.apk`
 4. Herstart de Karoo.
 
 Meer vragen: zie de [FAQ](FAQ.md).
@@ -111,7 +118,7 @@ Een update over een eerdere versie heen houdt je instellingen en velden.
 
 ## Schakeling (beide getest)
 
-- **SRAM AXS:** werkt via de Karoo zelf, als de AXS als sensor gekoppeld is.
+- **SRAM AXS** (en de oudere **SRAM eTap**): werkt via de Karoo zelf, als de groep als sensor gekoppeld is.
 - **Shimano Di2:** installeer de extensie **Ki2** en koppel de Di2 daarin. Voeg de Di2 daarna in de
   Karoo toe als sensor (**Sensors → + → Extensions → Ki2**) en stel de tandjes in, anders blijft de
   versnelling leeg.

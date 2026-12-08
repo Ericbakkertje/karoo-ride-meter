@@ -10,6 +10,8 @@ object RideSettings {
     private const val KEY_UNDER_SPEED = "under_speed"
     private const val KEY_STATUS_LEFT = "status_left"
     private const val KEY_STATUS_RIGHT = "status_right"
+    private const val KEY_STATUS_LEFT_FALLBACK = "status_left_fallback"
+    private const val KEY_STATUS_RIGHT_FALLBACK = "status_right_fallback"
     private const val KEY_DARK_BRIGHT = "dark_bright_colors"
     private const val KEY_COLOR_STYLE = "color_style"
     private const val KEY_MINI_DIALS = "round_mini_dials"
@@ -60,6 +62,21 @@ object RideSettings {
 
     fun setStatusRight(context: Context, value: StatusValue) {
         prefs(context).edit().putString(KEY_STATUS_RIGHT, value.name).apply()
+    }
+
+    /** What a top spot shows when it is set to gear / shifting battery and the bike has no such data; null = "--". */
+    fun statusLeftFallback(context: Context): StatusValue? =
+        StatusValue.fallbackFromName(prefs(context).getString(KEY_STATUS_LEFT_FALLBACK, null))
+
+    fun statusRightFallback(context: Context): StatusValue? =
+        StatusValue.fallbackFromName(prefs(context).getString(KEY_STATUS_RIGHT_FALLBACK, null))
+
+    fun setStatusLeftFallback(context: Context, value: StatusValue?) {
+        prefs(context).edit().putString(KEY_STATUS_LEFT_FALLBACK, value?.name).apply()
+    }
+
+    fun setStatusRightFallback(context: Context, value: StatusValue?) {
+        prefs(context).edit().putString(KEY_STATUS_RIGHT_FALLBACK, value?.name).apply()
     }
 
     /** Ring colours: neon (default), bright, or classic. Before 1.3.1 this was only "bright in dark mode" (still read). */

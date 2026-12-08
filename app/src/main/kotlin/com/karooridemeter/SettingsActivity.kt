@@ -33,6 +33,8 @@ class SettingsActivity : Activity() {
     /** Top-left and top-right dropdowns. Internal for tests. */
     internal lateinit var statusLeftSpinner: Spinner
     internal lateinit var statusRightSpinner: Spinner
+    internal lateinit var statusLeftFallbackSpinner: Spinner
+    internal lateinit var statusRightFallbackSpinner: Spinner
 
     /** Colour style -> its radio button. Internal for tests. */
     internal val colorButtons = linkedMapOf<ColorStyle, RadioButton>()
@@ -116,9 +118,15 @@ class SettingsActivity : Activity() {
         root.addView(label(R.string.settings_status_left))
         statusLeftSpinner = statusSpinner(RideSettings.statusLeft(this)) { RideSettings.setStatusLeft(this, it) }
         root.addView(statusLeftSpinner)
+        root.addView(label(R.string.settings_status_no_shifting))
+        statusLeftFallbackSpinner = fallbackSpinner(RideSettings.statusLeftFallback(this)) { RideSettings.setStatusLeftFallback(this, it) }
+        root.addView(statusLeftFallbackSpinner)
         root.addView(label(R.string.settings_status_right))
         statusRightSpinner = statusSpinner(RideSettings.statusRight(this)) { RideSettings.setStatusRight(this, it) }
         root.addView(statusRightSpinner)
+        root.addView(label(R.string.settings_status_no_shifting))
+        statusRightFallbackSpinner = fallbackSpinner(RideSettings.statusRightFallback(this)) { RideSettings.setStatusRightFallback(this, it) }
+        root.addView(statusRightFallbackSpinner)
         root.addView(label(R.string.settings_status_labels))
         val labelGroup = RadioGroup(this)
         StatusLabels.entries.forEach { option ->
@@ -251,6 +259,24 @@ class SettingsActivity : Activity() {
                 options.map { it.settingsName },
             )
             setSelection(options.indexOf(selected), false)
+            minimumHeight = (48 * density).toInt()
+            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) = save(options[position])
+                override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+            }
+        }
+    }
+
+    /** "If there is no shifting data" choice under a top spot; the first option keeps showing "--". */
+    private fun fallbackSpinner(selected: StatusValue?, save: (StatusValue?) -> Unit): Spinner {
+        val options = StatusValue.FALLBACK_OPTIONS
+        return Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@SettingsActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                options.map { it?.settingsName ?: getString(R.string.settings_status_keep) },
+            )
+            setSelection(options.indexOf(selected).coerceAtLeast(0), false)
             minimumHeight = (48 * density).toInt()
             onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) = save(options[position])

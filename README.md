@@ -10,7 +10,8 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
   the Karoo, or Shimano Di2 % from the [Ki2](https://github.com/valterc/ki2) extension) and the gear (front / rear
   teeth) on the right; or distance, distance to finish, temperature, grade (on a block in its colour), heart rate,
   heart rate as % of max, power, power 3s, cadence (zone coloured), altitude, elevation gain, or nothing (for mechanical shifting; with both set to nothing the dial
-  moves up); big values with the label beside them, under them, or hidden,
+  moves up); for each spot you can also pick what to show instead when a bike has no gear or shifting battery data,
+  so one setup works on bikes with and without electronic shifting; big values with the label beside them, under them, or hidden,
 - distance or average speed under the speed (your choice), in big numbers; distance has two decimals below 100 and one from 100 up,
 - on the power and heart rate dials, the ring fills up to the needle in your zone colours (from your FTP, max heart
   rate and zones in the Karoo settings under **Training metrics**); on the speed and cadence dials it fills in red,
@@ -43,7 +44,7 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
 |---|---|
 | ![Speed dial with a red arc up to the needle](docs/ride_meter_red_arc_478x721.png) | ![Heart rate and power above the dial](docs/ride_meter_top_hr_power_478x721.png) |
 
-_Rendered by the app's own drawing code (versions 1.4.0 to 1.5.2) with example values. Overview: [docs/ride_meter_info_1.4.0.png](docs/ride_meter_info_1.4.0.png)._
+_Rendered by the app's own drawing code (versions 1.4.0 to 1.5.3) with example values. Overview: [docs/ride_meter_info_1.4.0.png](docs/ride_meter_info_1.4.0.png)._
 
 Split off from Karoo Graphic Meter. Status: see `PROJECT_STATUS.md`. Installing and what's new: see `INSTALL.md`. Questions: see the [FAQ](FAQ.md).
 

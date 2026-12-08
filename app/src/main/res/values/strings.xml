@@ -23,6 +23,8 @@
     <string name="settings_status">Above the dial</string>
     <string name="settings_status_left">Top left</string>
     <string name="settings_status_right">Top right</string>
+    <string name="settings_status_no_shifting">If this bike has no gear / shifting battery data, show instead</string>
+    <string name="settings_status_keep">Keep it (shows --)</string>
     <string name="settings_status_labels">Labels of the top spots</string>
     <string name="settings_dark_colors">Colours</string>
     <string name="settings_dark_colors_normal">Normal (neon)</string>

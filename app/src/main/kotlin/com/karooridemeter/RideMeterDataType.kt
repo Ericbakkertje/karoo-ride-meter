@@ -159,6 +159,8 @@ class RideMeterDataType(
                     underSpeed = RideSettings.underSpeed(appContext),
                     statusLeft = RideSettings.statusLeft(appContext),
                     statusRight = RideSettings.statusRight(appContext),
+                    statusLeftFallback = RideSettings.statusLeftFallback(appContext),
+                    statusRightFallback = RideSettings.statusRightFallback(appContext),
                     light = isLightMode(appContext),
                     brightColors = RideSettings.colorStyle(appContext) == ColorStyle.BRIGHT,
                     classicColors = RideSettings.colorStyle(appContext) == ColorStyle.CLASSIC,
