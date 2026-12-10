@@ -46,7 +46,7 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
 
 _Rendered by the app's own drawing code (versions 1.4.0 to 1.5.3) with example values. Overview: [docs/ride_meter_info_1.4.0.png](docs/ride_meter_info_1.4.0.png)._
 
-Split off from Karoo Graphic Meter. Status: see `PROJECT_STATUS.md`. Installing and what's new: see `INSTALL.md`. Questions: see the [FAQ](FAQ.md).
+Status: see `PROJECT_STATUS.md`. Installing and what's new: see `INSTALL.md`. Questions: see the [FAQ](FAQ.md).
 
 ## Support
 
