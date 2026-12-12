@@ -1,4 +1,6 @@
-# Karoo Ride Meter
+# Ride Meter
+
+_Formerly called Karoo Ride Meter. Since 1.5.4 the app is simply called **Ride Meter** on the Karoo._
 
 A combined graphical data field for the Hammerhead Karoo 3 (also reported working on the Karoo 2), built on the official
 [`io.hammerhead:karoo-ext`](https://github.com/hammerheadnav/karoo-ext) SDK (1.1.9):
@@ -50,7 +52,7 @@ Status: see `PROJECT_STATUS.md`. Installing and what's new: see `INSTALL.md`. Qu
 
 ## Support
 
-Karoo Ride Meter is free and made in spare time. If you enjoy it and want to say thanks, you can buy me a coffee.
+Ride Meter is free and made in spare time. If you enjoy it and want to say thanks, you can buy me a coffee.
 Completely optional, feedback and ideas are just as welcome!
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/karooridemeter)
@@ -117,6 +119,6 @@ Every choice is saved straight away; tap **Done** (or the back button) to leave.
 
 Copyright (C) 2026 Ericbakkertje
 
-Karoo Ride Meter is free software: you can redistribute it and/or modify it under the terms of the
+Ride Meter is free software: you can redistribute it and/or modify it under the terms of the
 [GNU General Public License v3.0](LICENSE) as published by the Free Software Foundation. It comes with
 no warranty.

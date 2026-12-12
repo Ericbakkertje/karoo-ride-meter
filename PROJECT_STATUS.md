@@ -1,12 +1,12 @@
-# Karoo Ride Meter — Project Status
+# Ride Meter — Project Status
 
-_Last updated: 2026-12-10 — 1.5.3 released on GitHub (2026-12-08). Waiting for Hammerhead's Extension Library approval._
+_Last updated: 2026-12-12 — 1.5.4 built and committed (name change); GitHub release by the user. Waiting for Hammerhead's Extension Library approval._
 
 ## Version
 
 | | |
 |---|---|
-| App version | **1.5.3** (`versionCode 13`) |
+| App version | **1.5.4** (`versionCode 14`) |
 | Application ID | `com.karooridemeter` |
 | Extension ID | `karoo-ride-meter` (field typeIds `ride-meter`, `ride-meter-power`, `ride-meter-power-3s`, `ride-meter-heart-rate`, `ride-meter-cadence`) |
 | Hammerhead SDK | `io.hammerhead:karoo-ext:1.1.9` |
@@ -77,11 +77,13 @@ the developer licence agreement; reply and agreement are with the user.
 
 ## Releases
 
-### Unreleased (in `main`, not yet released)
-- **App name "Ride Meter"** (was "Karoo Ride Meter"; user, 2026-12-12: "Karoo" is not needed on the Karoo). Only
-  `app_name` changed; package, extension id, docs, `dist/manifest.json` label and APK file name still say Karoo Ride
-  Meter. Decide at the next release whether the store label and docs follow. Installed on the user's Karoo on
-  2026-12-12 15:43 as a release-signed 1.5.3 build with the new name (was 1.5.2), connected, no crash.
+### 1.5.4 (versionCode 14, built 2026-12-12)
+- **App name "Ride Meter"** (was "Karoo Ride Meter"; user, 2026-12-12: "Karoo" is not needed on the Karoo).
+  `app_name`, the manifest `label` and the docs changed. Package `com.karooridemeter`, extension id
+  `karoo-ride-meter` and the APK file name `KarooRideMeter-<version>.apk` stay (user's choice, 2026-12-12), so
+  installs update in place and the download script keeps working. The Extensions list on the Karoo probably shows the
+  online manifest `label`, not `app_name`: the 1.5.3 build with the new `app_name` still showed "Karoo Ride M..."
+  (Graphic Meter, without a manifest, shows its new name at once). To be checked after the 1.5.4 release.
 
 ### 1.5.3 (versionCode 13, released 2026-12-08)
 - **Fallback for the top spots** (Johnny Pugh, 2026-12-07: only one of his bikes has AXS, so the gear spot was blank

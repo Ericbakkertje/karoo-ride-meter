@@ -1,11 +1,16 @@
-# Karoo Ride Meter 1.5.3
+# Ride Meter 1.5.4
 
 Een grafisch dataveld voor de Hammerhead Karoo 3 (werkt volgens een tester ook op de Karoo 2; niet op de Karoo 1): snelheid op een wijzerplaat met cijfers,
 versnelling en accu van de elektronische schakeling (SRAM AXS, of Shimano Di2 via Ki2),
 afstand of gemiddelde snelheid, en drie ronde velden naar keuze.
 
-Bestand: `KarooRideMeter-1.5.3.apk`
-SHA-256: `fa7d570ac2892b5ab7dda781887ea1977ec58917f76a5b2946d5f39e38220a91`
+Bestand: `KarooRideMeter-1.5.4.apk`
+SHA-256: `da02403f0c8b5de1303e095e06ff7cf052c04863c92a4ab797d988dbe9b98c25`
+
+## Nieuw in 1.5.4
+
+- **Nieuwe naam:** de app heet op de Karoo nu gewoon **Ride Meter** (was Karoo Ride Meter). Je velden,
+  pagina's en instellingen blijven gewoon staan.
 
 ## Nieuw in 1.5.3
 
@@ -81,12 +86,12 @@ Met dank aan een tester op het forum:
 
 **Karoo 3, zonder computer (via je telefoon, getest met iPhone):**
 1. Open de releasepagina op je telefoon.
-2. Houd je vinger op `KarooRideMeter-1.5.3.apk` en kies **Delen** → de **Hammerhead**-app.
+2. Houd je vinger op `KarooRideMeter-1.5.4.apk` en kies **Delen** → de **Hammerhead**-app.
 3. Zorg dat de Karoo aan staat en met je telefoon verbonden is; bevestig de installatie op de Karoo.
 
 **Android-tip:** krijg je "transfer failed", dan deelde Android waarschijnlijk de releasepagina in plaats van de APK.
 Stuur jezelf de directe link (bijvoorbeeld per e-mail):
-`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.3.apk`,
+`https://github.com/Ericbakkertje/karoo-ride-meter/releases/latest/download/KarooRideMeter-1.5.4.apk`,
 tik hem daar aan en kies **Delen** → **Hammerhead**.
 
 Installeren via de Hammerhead-app werkt alleen op de **Karoo 3**.
@@ -94,7 +99,7 @@ Installeren via de Hammerhead-app werkt alleen op de **Karoo 3**.
 **Karoo 2 (met een computer, adb):**
 1. Zet op de Karoo ontwikkelaarsopties en USB-debugging aan, sluit hem met USB aan en sta de verbinding toe.
 2. `adb devices` (controleer of de Karoo in de lijst staat)
-3. `adb install -r KarooRideMeter-1.5.3.apk`
+3. `adb install -r KarooRideMeter-1.5.4.apk`
 4. Herstart de Karoo.
 
 Meer vragen: zie de [FAQ](FAQ.md).
