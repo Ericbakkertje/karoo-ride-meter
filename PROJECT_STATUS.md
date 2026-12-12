@@ -1,6 +1,6 @@
 # Ride Meter — Project Status
 
-_Last updated: 2026-12-12 — 1.5.4 built and committed (name change); GitHub release by the user. Waiting for Hammerhead's Extension Library approval._
+_Last updated: 2026-12-12 — 1.5.4 released on GitHub (2026-12-12, name change). Waiting for Hammerhead's Extension Library approval._
 
 ## Version
 
@@ -77,13 +77,14 @@ the developer licence agreement; reply and agreement are with the user.
 
 ## Releases
 
-### 1.5.4 (versionCode 14, built 2026-12-12)
+### 1.5.4 (versionCode 14, released 2026-12-12)
 - **App name "Ride Meter"** (was "Karoo Ride Meter"; user, 2026-12-12: "Karoo" is not needed on the Karoo).
   `app_name`, the manifest `label` and the docs changed. Package `com.karooridemeter`, extension id
   `karoo-ride-meter` and the APK file name `KarooRideMeter-<version>.apk` stay (user's choice, 2026-12-12), so
   installs update in place and the download script keeps working. The Extensions list on the Karoo probably shows the
   online manifest `label`, not `app_name`: the 1.5.3 build with the new `app_name` still showed "Karoo Ride M..."
-  (Graphic Meter, without a manifest, shows its new name at once). To be checked after the 1.5.4 release.
+  (Graphic Meter, without a manifest, shows its new name at once). Confirmed 2026-12-12: after the 1.5.4 release
+  the list still showed the old name until a restart of the Karoo; after the restart it shows "Ride Meter".
 
 ### 1.5.3 (versionCode 13, released 2026-12-08)
 - **Fallback for the top spots** (Johnny Pugh, 2026-12-07: only one of his bikes has AXS, so the gear spot was blank
