@@ -77,6 +77,12 @@ the developer licence agreement; reply and agreement are with the user.
 
 ## Releases
 
+### Unreleased (in `main`, not yet released)
+- **App name "Ride Meter"** (was "Karoo Ride Meter"; user, 2026-12-12: "Karoo" is not needed on the Karoo). Only
+  `app_name` changed; package, extension id, docs, `dist/manifest.json` label and APK file name still say Karoo Ride
+  Meter. Decide at the next release whether the store label and docs follow. Installed on the user's Karoo on
+  2026-12-12 15:43 as a release-signed 1.5.3 build with the new name (was 1.5.2), connected, no crash.
+
 ### 1.5.3 (versionCode 13, released 2026-12-08)
 - **Fallback for the top spots** (Johnny Pugh, 2026-12-07: only one of his bikes has AXS, so the gear spot was blank
   on the others). Settings: under Top left and Top right "If this bike has no gear / shifting battery data, show
