@@ -10,7 +10,7 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
   scale that fits (power from your FTP, heart rate 60–200, cadence 0–140) and speed in the first round field,
 - two spots above the dial, chosen in Settings: by default the shifting battery on the left (SRAM AXS or Campagnolo level from
   the Karoo, or Shimano Di2 % from the [Ki2](https://github.com/valterc/ki2) extension) and the gear (front / rear
-  teeth) on the right; or distance, distance to finish, temperature, grade (on a block in its colour), heart rate,
+  teeth, 52 / 17) on the right; or the gear number (2 - 8), distance, distance to finish, temperature, grade (on a block in its colour), heart rate,
   heart rate as % of max, power, power 3s, cadence (zone coloured), altitude, elevation gain, or nothing (for mechanical shifting; with both set to nothing the dial
   moves up); for each spot you can also pick what to show instead when a bike has no gear or shifting battery data,
   so one setup works on bikes with and without electronic shifting; big values with the label beside them, under them, or hidden,
@@ -18,7 +18,7 @@ A combined graphical data field for the Hammerhead Karoo 3 (also reported workin
 - on the power and heart rate dials, the ring fills up to the needle in your zone colours (from your FTP, max heart
   rate and zones in the Karoo settings under **Training metrics**); on the speed and cadence dials it fills in red,
   so the reading stays visible in bright sunlight,
-- three round fields you choose in "Ride Meter Settings" (slope, cadence, power, HR, HR % of max, …), coloured by
+- three round fields you choose in "Ride Meter Settings" (slope, cadence, power, HR, HR % of max, gear number, …), coloured by
   your zones; shown as a number in a coloured circle or as small dials with a needle, in a row or in a triangle
   (bigger round fields, slightly smaller dial),
 - colours: normal (neon), bright, classic (blue, green, yellow, orange, real red), or Karoo zones (grey, blue,

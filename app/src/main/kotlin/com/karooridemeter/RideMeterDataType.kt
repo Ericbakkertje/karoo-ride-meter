@@ -121,6 +121,8 @@ class RideMeterDataType(
             // Teeth come from the gear streams' TEETH fields (also stored as "typeId/field").
             fun teeth(typeId: String, field: String) =
                 (values["$typeId/$field"] ?: values[typeId])?.roundToInt()?.takeIf { it > 0 }
+            // The gear numbers themselves; never the plain typeId value, which holds the teeth.
+            fun gear(typeId: String, field: String) = values["$typeId/$field"]?.roundToInt()?.takeIf { it > 0 }
             fun int(typeId: String) = values[typeId]?.roundToInt()?.coerceAtLeast(0)
             fun kmh(typeId: String) = values[typeId]?.let { (it * MS_TO_KMH).coerceAtLeast(0.0) }
             val powerZones = profile?.let { p -> PowerZones.resolve(p.powerZones.map { PowerZone(it.min, it.max) }, p.ftp) }
@@ -143,6 +145,8 @@ class RideMeterDataType(
                     avgCadence = int(DataType.Type.AVERAGE_CADENCE),
                     frontTeeth = teeth(DataType.Type.SHIFTING_FRONT_GEAR, DataType.Field.SHIFTING_FRONT_GEAR_TEETH),
                     rearTeeth = teeth(DataType.Type.SHIFTING_REAR_GEAR, DataType.Field.SHIFTING_REAR_GEAR_TEETH),
+                    frontGear = gear(DataType.Type.SHIFTING_FRONT_GEAR, DataType.Field.SHIFTING_FRONT_GEAR),
+                    rearGear = gear(DataType.Type.SHIFTING_REAR_GEAR, DataType.Field.SHIFTING_REAR_GEAR),
                     distanceKm = values[DataType.Type.DISTANCE]?.let { (it / 1000.0).coerceAtLeast(0.0) },
                     rideTimeSec = values[DataType.Type.RIDE_TIME]?.let { (it / 1000.0).toLong() },
                     gradePct = values[DataType.Type.ELEVATION_GRADE],

@@ -19,8 +19,8 @@ android {
         applicationId = "com.karooridemeter"
         minSdk = 23        // SDK sample minimum; Karoo 3 runs Android 12L (API 32)
         targetSdk = 34
-        versionCode = 14
-        versionName = "1.5.4"
+        versionCode = 15
+        versionName = "1.5.5"
     }
 
     signingConfigs {

@@ -81,6 +81,7 @@ class RideMeterTest {
     @Test
     fun everyBoxChoiceHasAValueAndLabel() {
         val full = state().copy(
+            frontGear = 2, rearGear = 8,
             heartRate = 150, power = 240, power3s = 230, powerToWeight = 3.1234, avgPower = 167, np = 181,
             avgKmh = 26.1, maxKmh = 38.3, climbM = 412.6, temperatureC = 4.5, calories = 1234,
             powerZones = PowerZones.fromFtp(199), hrZones = HeartRateZones.fromMaxHr(182), maxHr = 182,
@@ -708,6 +709,36 @@ class RideMeterTest {
         assertEquals(null, StatusValue.fallbackFromName("GEAR"))
         assertEquals(StatusValue.ALTITUDE, StatusValue.fallbackFromName("ALTITUDE"))
         assertEquals(null, StatusValue.FALLBACK_OPTIONS.first())
+    }
+
+    @Test
+    fun gearNumberIsAChoiceNextToTeeth() {
+        val s = state().copy(frontGear = 2, rearGear = 8, statusLeft = StatusValue.GEAR, statusRight = StatusValue.GEAR_NUMBER)
+        assertEquals("40 / 15", (RideGauge.model(s).statusLeft as StatusItem.Value).text)
+        assertEquals("2 - 8", (RideGauge.model(s).statusRight as StatusItem.Value).text)
+        assertEquals("2-8", RideGauge.slot(RideSlotValue.GEAR_NUMBER, s).value)
+        // Teeth known but no numbers: "--", or the fallback; a gear number is never a fallback itself.
+        val none = s.copy(frontGear = null, rearGear = null)
+        assertEquals("--", (RideGauge.model(none).statusRight as StatusItem.Value).text)
+        // Only a rear number: just that one, without a dash.
+        val rearOnly = s.copy(frontGear = null)
+        assertEquals("8", (RideGauge.model(rearOnly).statusRight as StatusItem.Value).text)
+        assertEquals("8", RideGauge.slot(RideSlotValue.GEAR_NUMBER, rearOnly).value)
+        assertEquals(null, RideGauge.slot(RideSlotValue.GEAR_NUMBER, none).value)
+        val fb = none.copy(statusRightFallback = StatusValue.ALTITUDE, altitudeM = 120.0)
+        assertEquals("ALT m", (RideGauge.model(fb).statusRight as StatusItem.Value).label)
+        assertEquals(null, StatusValue.fallbackFromName("GEAR_NUMBER"))
+    }
+
+    @Test
+    fun writesPreviewsGearNumber() {
+        val dir = File(outDir, "gear-number").apply { mkdirs() }
+        val slots = listOf(RideSlotValue.SLOPE, RideSlotValue.GEAR_NUMBER, RideSlotValue.CADENCE)
+        for (labels in StatusLabels.entries) for (rear in listOf(8, 12)) for ((w, h) in sizes) {
+            val s = state().copy(frontGear = 2, rearGear = rear, statusRight = StatusValue.GEAR_NUMBER, statusLabels = labels, slots = slots)
+            val bmp = RideRenderer.render(RideGauge.model(s), w, h, Bitmap.Config.ARGB_8888)
+            File(dir, "${w}x${h}_${labels.name.lowercase()}_$rear.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
     }
 
     @Test

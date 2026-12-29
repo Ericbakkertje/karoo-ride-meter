@@ -127,6 +127,7 @@ enum class UnderSpeed(val settingsName: String) {
 enum class StatusValue(val settingsName: String) {
     SHIFT_BATTERY("Shifting battery (AXS / Di2)"),
     GEAR("Gear (52 / 17)"),
+    GEAR_NUMBER("Gear number (2 - 8)"),
     TEMPERATURE("Temperature"),
     GRADE("Grade (%)"),
     HR_PCT_MAX("Heart rate, % of max"),
@@ -147,7 +148,7 @@ enum class StatusValue(val settingsName: String) {
         fun fromName(name: String?, fallback: StatusValue) = entries.firstOrNull { it.name == name } ?: fallback
 
         /** Values that come from electronic shifting; on a bike without it they stay "--". */
-        val SHIFTING = setOf(SHIFT_BATTERY, GEAR)
+        val SHIFTING = setOf(SHIFT_BATTERY, GEAR, GEAR_NUMBER)
 
         /** Choices for "if there is no shifting data": null keeps showing "--"; never a shifting value itself. */
         val FALLBACK_OPTIONS: List<StatusValue?> = listOf(null) + entries.filter { it !in SHIFTING }
@@ -175,8 +176,13 @@ enum class StatusLabels(val settingsName: String) {
 /** One spot in the status row: the battery block, or a value with a small label. */
 sealed class StatusItem {
     data class Battery(val battery: ShiftBattery?) : StatusItem()
-    /** [color] set = the value is drawn on a block of that (zone) colour, like the grade. */
-    data class Value(val text: String, val label: String, val known: Boolean, val color: Int? = null) : StatusItem()
+    /**
+     * [color] set = the value is drawn on a block of that (zone) colour, like the grade.
+     * [sizeAs] set = text size and width are those of this (widest) text, so the value does not jump while it changes.
+     */
+    data class Value(
+        val text: String, val label: String, val known: Boolean, val color: Int? = null, val sizeAs: String? = null,
+    ) : StatusItem()
 }
 
 /** What a Ride Meter box can show. Chosen per box in Settings; [label] is drawn in the box. */
@@ -198,6 +204,7 @@ enum class RideSlotValue(val label: String, val settingsName: String) {
     RIDE_TIME("RIDE TIME", "Ride time"),
     CLIMB("CLIMB m", "Elevation gain"),
     GEAR("GEAR", "Gear (front / rear teeth)"),
+    GEAR_NUMBER("GEAR", "Gear number (front / rear)"),
     TEMPERATURE("TEMP °C", "Temperature"),
     CALORIES("KCAL", "Calories (kcal)"),
     ;
@@ -280,6 +287,9 @@ data class RideState(
     val avgCadence: Int? = null,
     val frontTeeth: Int? = null,
     val rearTeeth: Int? = null,
+    /** Gear numbers as the Karoo counts them (front 1-2, rear 1-12). */
+    val frontGear: Int? = null,
+    val rearGear: Int? = null,
     val distanceKm: Double? = null,
     val rideTimeSec: Long? = null,
     /** Shifting battery (AXS or Di2); null when unknown (asleep / not paired). */
@@ -330,8 +340,11 @@ data class RideState(
     val hrZones: List<HrZone> = emptyList(),
 )
 
-/** One box: label, value text (null = "--") and border color; [gauge] set = drawn as a small dial. */
-data class RideSlot(val label: String, val value: String?, val color: Int, val gauge: SlotGauge? = null)
+/**
+ * One box: label, value text (null = "--") and border color; [gauge] set = drawn as a small dial;
+ * [sizeAs] set = text size of this (widest) text, so the value does not jump while it changes.
+ */
+data class RideSlot(val label: String, val value: String?, val color: Int, val gauge: SlotGauge? = null, val sizeAs: String? = null)
 
 /** Scale of a small round dial and where its needle is (0..1, null = no value). */
 data class SlotGauge(val min: Int, val max: Int, val position: Float?)
@@ -473,9 +486,17 @@ object RideGauge {
         DialValue.CADENCE -> 0 to CADENCE_SCALE_MAX
     }
 
+    /**
+     * "2 - 8": a dash, because a "/" looks like a 1 in sunlight. Without a front number only the rear one ("8"),
+     * so there is never a dash next to "--"; null without a rear number.
+     */
+    private fun gearNumber(s: RideState, dash: String): String? =
+        s.rearGear?.let { rear -> s.frontGear?.let { "$it$dash$rear" } ?: "$rear" }
+
     /** True when the Karoo has no data for a shifting spot (no electronic shifting on this bike, or still asleep). */
     fun noShiftingData(v: StatusValue, s: RideState): Boolean = when (v) {
         StatusValue.GEAR -> s.frontTeeth == null && s.rearTeeth == null
+        StatusValue.GEAR_NUMBER -> s.frontGear == null && s.rearGear == null
         StatusValue.SHIFT_BATTERY -> s.shiftBattery == null
         else -> false
     }
@@ -492,6 +513,7 @@ object RideGauge {
             StatusValue.GEAR -> StatusItem.Value(
                 "${s.frontTeeth ?: "--"} / ${s.rearTeeth ?: "--"}", "GEAR", s.frontTeeth != null && s.rearTeeth != null,
             )
+            StatusValue.GEAR_NUMBER -> value(gearNumber(s, " - "), "GEAR").copy(sizeAs = "2 - 12")
             StatusValue.TEMPERATURE -> value(s.temperatureC?.let { oneDecimal(u.temp(it)) }, "TEMP ${u.temperature}")
             StatusValue.GRADE -> value(s.gradePct?.let { oneDecimal(it) }, "GRADE %")
                 .copy(color = s.gradePct?.let { slopeColor(it, s.karooColors) })
@@ -542,6 +564,7 @@ object RideGauge {
             RideSlotValue.RIDE_TIME -> box(s.rideTimeSec?.let { duration(it) })
             RideSlotValue.CLIMB -> box(s.climbM?.let { u.elev(it).roundToInt().toString() })
             RideSlotValue.GEAR -> box(if (s.frontTeeth != null && s.rearTeeth != null) "${s.frontTeeth}/${s.rearTeeth}" else null)
+            RideSlotValue.GEAR_NUMBER -> box(gearNumber(s, "-")).copy(sizeAs = "2-12")
             RideSlotValue.TEMPERATURE -> box(s.temperatureC?.let { oneDecimal(u.temp(it)) })
             RideSlotValue.CALORIES -> box(s.calories?.toString())
         }

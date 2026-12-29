@@ -1,18 +1,18 @@
 # Ride Meter — Project Status
 
-_Last updated: 2026-12-12 — 1.5.4 released on GitHub (2026-12-12, name change). Waiting for Hammerhead's Extension Library approval._
+_Last updated: 2026-12-29 — 1.5.5 built and committed (gear number); not yet released on GitHub. Waiting for Hammerhead's Extension Library approval._
 
 ## Version
 
 | | |
 |---|---|
-| App version | **1.5.4** (`versionCode 14`) |
+| App version | **1.5.5** (`versionCode 15`) |
 | Application ID | `com.karooridemeter` |
 | Extension ID | `karoo-ride-meter` (field typeIds `ride-meter`, `ride-meter-power`, `ride-meter-power-3s`, `ride-meter-heart-rate`, `ride-meter-cadence`) |
 | Hammerhead SDK | `io.hammerhead:karoo-ext:1.1.9` |
 | Toolchain | Kotlin 2.0.0, Android Gradle Plugin 8.5.2, Gradle 8.8 (wrapper), JDK 17 |
 | Android | compileSdk/targetSdk 34, minSdk 23. Karoo 3 (Android 12) tested by the developer; Karoo 2 works (testers); Karoo 1 cannot run extensions |
-| Tests | 52 committed (`RideMeterTest` 41, `SettingsActivityTest` 9, `ZonesTest` 2) plus the local `writesManualImages`; all passing |
+| Tests | 54 committed (`RideMeterTest` 43, `SettingsActivityTest` 9, `ZonesTest` 2) plus the local `writesManualImages`; all passing |
 | License | GPL-3.0 (`LICENSE`) |
 
 ## Where things are
@@ -76,6 +76,16 @@ the developer licence agreement; reply and agreement are with the user.
 - Idea from Marc Pontif (2026-12-02): set the min/max range of the small dials in Settings. Not decided.
 
 ## Releases
+
+### 1.5.5 (versionCode 15, built 2026-12-29)
+- **Gear number** (Jack Morris, forum, 2026-12-28): new choice "Gear number (2 - 8)" for the top spots and round fields,
+  next to the teeth (still the default). From `SHIFTING_FRONT_GEAR` / `SHIFTING_REAR_GEAR`. Text size is fixed on
+  "2 - 12" (`sizeAs`) so it does not jump while shifting. A dash instead of "/", which looks like a 1 in sunlight
+  (Jack; user chose the dash). Without a front number only the rear one is shown. On Jack's Karoo front 1 is the
+  smallest chainring and rear 1 the largest sprocket (12 the smallest); the numbers are passed on unchanged.
+  Checked on the user's eTap bike on 2026-12-29 (test build with the same code): "2 - 7" at 25.4 km/h and cadence 61,
+  which fits rear 1 = largest sprocket if it has a 50 chainring and an 11-28 cassette. AXS and Di2 via Ki2 not checked.
+- APK SHA-256 `7897ea1a2057ed7f8f0f61b51bc31280678fa1544eb7132bbf4c77a1c70b62a2`.
 
 ### 1.5.4 (versionCode 14, released 2026-12-12)
 - **App name "Ride Meter"** (was "Karoo Ride Meter"; user, 2026-12-12: "Karoo" is not needed on the Karoo).

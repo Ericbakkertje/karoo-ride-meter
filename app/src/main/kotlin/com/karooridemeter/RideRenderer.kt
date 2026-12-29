@@ -367,9 +367,10 @@ object RideRenderer {
     /** Value block, level with the battery: "52 / 14" with "GEAR" centred under it. */
     private fun drawValue(c: Canvas, l: RideLayout, item: StatusItem.Value, left: Boolean, t: RideTheme) {
         val h = l.statusIcon
-        val valueP = fit(text(h * 1.6f, valueColor(item, t)), item.text, l.radius * 0.8f)
+        val sizeText = item.sizeAs ?: item.text
+        val valueP = fit(text(h * 1.6f, valueColor(item, t)), sizeText, l.radius * 0.8f)
         val labelP = fit(text(h * 1.15f, t.textSecondary), item.label, l.radius * 0.8f)
-        val blockW = maxOf(valueP.measureText(item.text), labelP.measureText(item.label))
+        val blockW = maxOf(valueP.measureText(sizeText), labelP.measureText(item.label))
         val centre = statusCentre(l, blockW, left)
         val base = l.statusTop + h * 1.25f
         drawValueBlock(c, item, centre, base, valueP, t)
@@ -390,9 +391,10 @@ object RideRenderer {
         val gap = h * 0.45f
         val pad = if (item.color != null) valueP.textSize * 0.18f else 0f
         val maxW = (l.statusMaxX - l.statusMinX) / 2f * 0.95f
-        fun total() = valueP.measureText(item.text) + 2 * pad + if (withLabel) gap + labelP.measureText(item.label) else 0f
+        val sizeText = item.sizeAs ?: item.text
+        fun total() = valueP.measureText(sizeText) + 2 * pad + if (withLabel) gap + labelP.measureText(item.label) else 0f
         if (total() > maxW) { val k = maxW / total(); valueP.textSize *= k; labelP.textSize *= k }
-        val valueW = valueP.measureText(item.text) + 2 * pad
+        val valueW = valueP.measureText(sizeText) + 2 * pad
         val labelW = if (withLabel) labelP.measureText(item.label) else 0f
         // Value centre and label centre; the block hugs the dial's left or right edge.
         val blockLeft = if (left) maxOf(l.padding, l.statusMinX) else l.statusMaxX - total()
@@ -439,7 +441,7 @@ object RideRenderer {
         })
         c.drawText(s.label, f.cx, f.cy - d * 0.17f, fit(text(d * 0.13f, t.textSecondary), s.label, d * 0.58f))
         val v = s.value ?: "--"
-        val vp = fit(text(d * 0.38f, if (s.value != null) t.text else t.textSecondary), v, d * 0.76f)
+        val vp = fit(text(d * 0.38f, if (s.value != null) t.text else t.textSecondary), s.sizeAs ?: v, d * 0.76f)
         c.drawText(v, f.cx, f.cy + d * 0.10f + vp.textSize * 0.36f, vp)
     }
 
